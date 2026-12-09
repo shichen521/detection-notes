@@ -1,0 +1,24 @@
+# Detection Notes
+
+Field notes from hands-on detection engineering: Kerberos abuse, Sigma rule authoring, and the path from a local lab reproduction to an upstream pull request.
+
+Everything here was reproduced in an isolated lab (Windows Server 2022 domain `corp.test`, KVM; Kali; impacket). No production data, no real credentials. Use only against systems you own or are authorized to test.
+
+## Articles
+
+| # | Title | What's inside |
+|---|---|---|
+| 01 | [Kerberoasting: the crypto](articles/01-kerberoasting-crypto.md) | Why `$krb5tgs$23$` is offline-crackable: K/K3 derivation, RC4-HMAC usage=3, verification loop |
+| 02 | [Silver ticket detection blind spot](articles/02-silver-ticket-detection.md) | Forging a TGS with a service account key, why the KDC never sees it, and the cross-source correlation that catches it |
+| 03 | [Kerberos S4U2Self abuse and detection](articles/03-s4u2self-detection.md) | Protocol transition abuse from a low-priv account; the 4769 `TransitedServices` signal; a Sigma rule |
+| 04 | [Getting a rule upstream](articles/04-rule-to-upstream-pr.md) | The real walls between "runs locally" and "merged in SigmaHQ": CI approval, rule semantics, token permissions |
+
+## Rules published upstream
+
+- SigmaHQ [#6732](https://github.com/SigmaHQ/sigma/pull/6732) — Kubernetes audit: anonymous impersonation and anonymous privileged writes
+- SigmaHQ [#6736](https://github.com/SigmaHQ/sigma/pull/6736) — Windows Security: service ticket request with transited services (S4U)
+- PayloadsAllTheThings [#881](https://github.com/swisskyrepo/PayloadsAllTheThings/pull/881) — TE.CL Content-Length precision note and detection guidance
+
+## License
+
+Articles: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Code snippets: MIT.
