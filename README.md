@@ -15,6 +15,7 @@ Releases: [v1.1.0](https://github.com/shichen521/detection-notes/releases/tag/v1
 | 03 | [Kerberos S4U2Self abuse and detection](articles/03-s4u2self-detection.md) | Protocol transition abuse from a low-priv account; the 4769 `TransitedServices` signal; a Sigma rule |
 | 04 | [Getting a rule upstream](articles/04-rule-to-upstream-pr.md) | The real walls between "runs locally" and "merged in SigmaHQ": CI approval, rule semantics, token permissions |
 | 05 | [Kerberos delegation abuse and detection](articles/05-kerberos-delegation-detection.md) | Unconstrained vs constrained vs RBCD: config-change telemetry (5136 attributes) and ticket anomalies (4769 transited services), with stated blind spots |
+| 06 | [DCSync: replication API abuse](articles/06-dcsync-detection.md) | `DsGetNCChanges` over DRSUAPI, the three replication rights/GUIDs, 4662 subject allow-list, machine-account lookalikes, blind spots |
 
 ## Rules published upstream
 
