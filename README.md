@@ -32,3 +32,4 @@ Releases: [v1.1.0](https://github.com/shichen521/detection-notes/releases/tag/v1
 ## License
 
 Articles: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Code snippets: MIT.
+| [08](articles/08-k8s-audit-blindspots.md) | Six K8s audit blind spots: trailing `None`, nodes/proxy read-only myth, subresources, per-rule omitStages, impersonation field, volume risk |
