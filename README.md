@@ -12,6 +12,7 @@ Everything here was reproduced in an isolated lab (Windows Server 2022 domain `c
 | 02 | [Silver ticket detection blind spot](articles/02-silver-ticket-detection.md) | Forging a TGS with a service account key, why the KDC never sees it, and the cross-source correlation that catches it |
 | 03 | [Kerberos S4U2Self abuse and detection](articles/03-s4u2self-detection.md) | Protocol transition abuse from a low-priv account; the 4769 `TransitedServices` signal; a Sigma rule |
 | 04 | [Getting a rule upstream](articles/04-rule-to-upstream-pr.md) | The real walls between "runs locally" and "merged in SigmaHQ": CI approval, rule semantics, token permissions |
+| 05 | [Kerberos delegation abuse and detection](articles/05-kerberos-delegation-detection.md) | Unconstrained vs constrained vs RBCD: config-change telemetry (5136 attributes) and ticket anomalies (4769 transited services), with stated blind spots |
 
 ## Rules published upstream
 
