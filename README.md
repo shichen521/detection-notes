@@ -23,6 +23,11 @@ Releases: [v1.1.0](https://github.com/shichen521/detection-notes/releases/tag/v1
 - SigmaHQ [#6736](https://github.com/SigmaHQ/sigma/pull/6736) — Windows Security: service ticket request with transited services (S4U)
 - PayloadsAllTheThings [#881](https://github.com/swisskyrepo/PayloadsAllTheThings/pull/881) — TE.CL Content-Length precision note and detection guidance
 
+## Draft rules (locally validated)
+
+- [`rules/win_security_dcsync_replication.yml`](rules/win_security_dcsync_replication.yml) — 4662 DCSync by a non-DC account (three replication GUIDs, subject allow-list). Validated with the upstream SigmaHQ validation config: 0 errors / 0 issues; converts to Splunk:
+  `EventCode=4662 (ObjectType IN (...)) NOT (SubjectUserName IN ("DC01$","DC02$"))`.
+
 ## License
 
 Articles: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Code snippets: MIT.
