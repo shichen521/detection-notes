@@ -1,0 +1,31 @@
+title: DCSync Replication Rights Used by Non-DC Account
+id: 8f1d0b2e-4a6c-4f3b-9d1e-2c7a5b8e4f10
+status: experimental
+description: Detects a non-domain-controller account exercising directory replication rights (DCSync) through EventID 4662.
+references:
+  - https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-drsr/
+  - https://adsecurity.org/?p=1729
+author: shichen521
+date: 2026/12/10
+tags:
+  - attack.credential-access
+  - attack.t1003.006
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4662
+    ObjectType:
+      - '1131f6aa-9c07-11d1-f79f-00c04fc2dcd2'
+      - '1131f6ad-9c07-11d1-f79f-00c04fc2dcd2'
+      - '89e95b76-444d-4c62-991a-0facbeda640c'
+  filter_domain_controllers:
+    SubjectUserName:
+      - 'DC01$'
+      - 'DC02$'
+  condition: selection and not filter_domain_controllers
+falsepositives:
+  - Legitimate domain controller replication where not every DC account is listed in the filter
+  - Backup or monitoring accounts explicitly granted replication rights
+level: high
