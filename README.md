@@ -6,6 +6,8 @@ Everything here was reproduced in an isolated lab (Windows Server 2022 domain `c
 
 ## Articles
 
+Releases: [v1.1.0](https://github.com/shichen521/detection-notes/releases/tag/v1.1.0).
+
 | # | Title | What's inside |
 |---|---|---|
 | 01 | [Kerberoasting: the crypto](articles/01-kerberoasting-crypto.md) | Why `$krb5tgs$23$` is offline-crackable: K/K3 derivation, RC4-HMAC usage=3, verification loop |
